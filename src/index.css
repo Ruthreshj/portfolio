@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@custom-variant max-md (@media (width < 57.5rem));
+@custom-variant max-sm (@media (width < 40rem));
+
+@theme {
+  --font-sans: Archivo, system-ui, sans-serif;
+  --color-ink: #141716;
+  --color-dark2: #232826;
+  --color-soft: #f3f4f1;
+  --color-muted: #5d6561;
+  --color-line: #dfe3df;
+  --color-rail: #353c39;
+  --color-faint: #b5bdb8;
+  --color-acc: #f6b31a;
+  --ease-soft: cubic-bezier(.2, .7, .2, 1);
+  --animate-pop: pop .9s var(--ease-soft) backwards;
+  --animate-up: up 1s var(--ease-soft) backwards;
+  @keyframes pop { from { transform: translateY(36px); } }
+  @keyframes up { from { transform: translateY(60%); } }
+}
+
+@utility wrap {
+  width: min(1200px, 100% - 64px);
+  margin-inline: auto;
+  @variant max-sm { width: calc(100% - 40px); }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { @apply overflow-x-clip bg-white text-base/[1.6] text-ink antialiased; }
+  h1, h2, h3 { font-stretch: 80%; font-weight: 750; letter-spacing: -.015em; line-height: 1.04; text-wrap: balance; }
+  h2 { font-size: clamp(40px, 5vw, 68px); }
+  :focus-visible { outline: 3px solid var(--color-acc); outline-offset: 3px; box-shadow: 0 0 0 3px var(--color-ink); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+/* Fade and rise when a block scrolls into view (see useReveal). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-rv] { opacity: 0; transform: translateY(32px); transition: opacity .8s var(--ease-soft), transform .8s var(--ease-soft); }
+  [data-rv].in { opacity: 1; transform: none; }
+}
